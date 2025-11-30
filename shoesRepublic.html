@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShoesRepublic</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Loading Spinner -->
+    <div id="loader" class="spinner-overlay">
+        <div class="spinner-border" role="status" style="width: 3rem; height: 3rem;"><span class="visually-hidden">Loading...</span></div>
+        <div class="mt-3 fw-bold text-uppercase tracking-wider">Processing Payment</div>
+    </div>
+<!-- Floating Widgets -->
+    <a href="https://wa.me/923330404080" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div class="review-tab" title="Check Reviews">
+        <i class="fas fa-star text-warning"></i> CUSTOMER REVIEWS
+    </div>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="marquee-content">
+            <span class="mx-5">Visit our outlet in Karachi • Free Shipping on Orders Above Rs.3000 • Limited Stock on Premium Collection</span>
+            <span class="mx-5">Visit our outlet in Karachi • Free Shipping on Orders Above Rs.3000 • Limited Stock on Premium Collection</span>
+            <span class="mx-5">Visit our outlet in Karachi • Free Shipping on Orders Above Rs.3000 • Limited Stock on Premium Collection</span>
+            <span class="mx-5">Visit our outlet in Karachi • Free Shipping on Orders Above Rs.3000 • Limited Stock on Premium Collection</span>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top py-3">
+        <div class="container">
+            <button class="navbar-toggler border-0 p-0" type="button" data-bs-toggle="collapse" data-bs-target="#mobileMenu"><i class="fas fa-bars fs-4"></i></button>
+            <a class="navbar-brand mx-auto mx-lg-0" href="#">
+                <img src="https://shoesrepublic.pk/cdn/shop/files/IMG_0854.png?v=1734799379&width=280" height="35" alt="ShoesRepublic">
+            </a>
+            <div class="order-lg-3 d-flex align-items-center gap-4">
+               
+                <i class="fas fa-search fs-5 d-none d-lg-block cursor-pointer" onclick="openSearch()"></i>
+                <i class="far fa-user fs-5 d-none d-lg-block cursor-pointer" onclick="openLogin()"></i>
+                <div class="position-relative cursor-pointer" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart fs-5"></i>
+                    <span id="cartBadge" class="badge-count d-none">0</span>
+                </div>
+            </div>
+            <div class="collapse navbar-collapse order-lg-2 justify-content-center" id="mobileMenu">
+                <ul class="navbar-nav mt-3 mt-lg-0">
+    <li class="nav-item"><a class="nav-link" href="shoesRepublic.html">Home</a></li>
+    <li class="nav-item"><a class="nav-link" href="https://shoesrepublic.pk/collections/new-arrival">New Arrivals</a></li>
+    <li class="nav-item"><a class="nav-link text-danger" href="https://shoesrepublic.pk/collections/sale">Sale</a></li>
+    <li class="nav-item"><a class="nav-link" href="https://shoesrepublic.pk/pages/happy-customers">Customer Reviews</a></li>
+</ul>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+<section class="hero-section mt-2">
+    <img src="https://shoesrepublic.pk/cdn/shop/files/IMG_0818.jpg?v=1734708043&width=2800" alt="Hero Image">
+    <div class="hero-overlay"></div>
+</section>
+<div class="scrolling-text-section bg-white border-bottom">
+        <div class="marquee-track-large">
+            <div class="marquee-content-large">
+                <span>SHOESREPUBLIC® THE FOOTWEAR KINGDOM - LEVEL UP YOUR SNEAKER GAME! •</span>
+                <span>SHOESREPUBLIC® THE FOOTWEAR KINGDOM - LEVEL UP YOUR SNEAKER GAME! •</span>
+                <span>SHOESREPUBLIC® THE FOOTWEAR KINGDOM - LEVEL UP YOUR SNEAKER GAME! •</span>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Categories -->
+    <section class="container py-5 my-3">
+        <h2 class="text-center fw-bold text-uppercase mb-5">Popular Categories</h2>
+        <div class="row g-4" id="categoryGrid">
+            <!-- Rendered by JS -->
+        </div>
+    </section>
+
+    <!-- Premium Collection Slider -->
+    <section id="collection" class="bg-light py-5">
+        <div class="container-fluid px-lg-5">
+            <div class="d-flex justify-content-between align-items-center mb-4 px-2">
+                <h2 class="h3 fw-bold text-uppercase m-0">Premium Collection</h2>
+                <a href="#" class="text-dark fw-bold text-uppercase" style="font-size: 0.8rem; border-bottom: 2px solid black;"></a>
+            </div>
+            <div class="scroll-container" id="productSlider">
+                <!-- Rendered by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact-section">
+        <div class="container">
+            <div class="impact-number">700,000+</div>
+            <h3 class="h2 fw-bold text-uppercase mb-4">Pairs Delivered</h3>
+            <p class="mx-auto fs-5 opacity-75" style="max-width: 700px; line-height: 1.6;">We have successfully delivered more than 700,000 pairs till now and committed to do more.</p>
+        </div>
+    </section>
+
+    <!-- Featured Product -->
+    <section class="container py-5 my-5">
+        <div class="row g-5">
+            <div class="col-lg-7">
+                <div class="d-flex gap-4 flex-column-reverse flex-md-row">
+                    <div class="d-flex flex-md-column gap-3 overflow-auto no-scrollbar" id="featuredThumbnails" style="max-height: 600px;">
+                        <!-- Thumbs JS -->
+                    </div>
+                    <div class="flex-grow-1 bg-light rounded-4 overflow-hidden">
+                        <img id="mainFeaturedImg" src="" class="w-100 h-100" style="object-fit: cover; aspect-ratio: 1/1;">
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="sticky-top pt-4" style="top: 80px;">
+                    <div class="text-muted fw-bold text-uppercase small mb-2 tracking-wide">ShoesRepublic Exclusive</div>
+                    <h1 class="fw-bold mb-3 h2" id="featTitle"></h1>
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <span class="fs-2 fw-bold text-danger" id="featPrice"></span>
+                        <span class="text-muted text-decoration-line-through fs-5" id="featOldPrice"></span>
+                        <span class="badge bg-danger rounded-pill px-3" id="featBadge"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <label class="fw-bold small text-uppercase">Size: <span id="featSelectedSize" class="fw-normal"></span></label>
+                            <a href="#" class="small text-muted text-decoration-underline">Size Guide</a>
+                        </div>
+                        <div class="d-flex flex-wrap" id="featSizes"></div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="d-block fw-bold small text-uppercase mb-2">Quantity</label>
+                        <div class="quantity-control p-2">
+                            <button class="quantity-btn" onclick="updateFeatQty(-1)"><i class="fas fa-minus small"></i></button>
+                            <input type="text" id="featQty" value="1" class="quantity-input" readonly>
+                            <button class="quantity-btn" onclick="updateFeatQty(1)"><i class="fas fa-plus small"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-column gap-3">
+                        <button class="btn btn-outline-black py-3 fw-bold text-uppercase rounded-1" onclick="addFeaturedToCart()">Add to Cart</button>
+                        <button class="btn btn-black py-3 fw-bold text-uppercase rounded-1" onclick="buyFeaturedNow()">Buy it Now</button>
+                    </div>
+                    
+                    <div class="mt-4 p-3 bg-light rounded-3 d-flex align-items-center gap-2 text-success small fw-bold">
+                        <i class="fas fa-check-circle fs-5"></i> Pickup available at <span class="text-dark">Karachi Outlet</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-5 bg-white border-top">
+        <div class="container text-center">
+            <div class="row justify-content-center">
+                <div class="col-md-9 col-lg-7">
+                    <div class="mb-4 text-warning">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <h4 class="fw-medium mb-4 lh-base fst-italic">"Revolutionizing the sneaker market in Pakistan with seamless shopping experience and unparalleled customer support, loved by millions."</h4>
+                    <p class="text-muted fw-bold text-uppercase small tracking-wide">— ShoesRepublic Customers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- Features Icons Section -->
+    <section class="features-section py-5 my-4">
+        <div class="container text-center">
+            <div class="row g-5">
+                <div class="col-md-4">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-box text-dark"></i>
+                    </div>
+                    <h5>Free Shipping</h5>
+                    <p>We offer free shipping on all orders above Rs-3000</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-headset text-dark"></i>
+                    </div>
+                    <h5>Customer Service</h5>
+                    <p>We are available for any query you have please contact us on whatsapp or instagram</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-lock text-dark"></i>
+                    </div>
+                    <h5>Secure Payment</h5>
+                    <p>All payments made are 100% secured</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- FAQ -->
+    <section class="container py-5 mb-5">
+        <h2 class="text-center fw-bold mb-5 text-uppercase">Frequently Asked Questions</h2>
+        <div class="accordion accordion-flush mx-auto" id="faqAccordion" style="max-width: 800px;">
+            <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed fw-bold bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">How long will it take to receive my order?</button>
+                </h2>
+                <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body text-muted bg-white p-4">Once you placed your order, the product handling time is 1-2 business days after purchase, and delivery time will take around 2-4 business days.</div>
+                </div>
+            </div>
+            <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed fw-bold bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">I received a faulty item! What should I do?</button>
+                </h2>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body text-muted bg-white p-4">If you received a faulty item, just send us a picture of it along with your order number. If validated, we'll send you a free replacement.</div>
+                </div>
+            </div>
+            <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed fw-bold bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">How can I pay?</button>
+                </h2>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body text-muted bg-white p-4">We are currently accepting payments from all Credit/Debit cards and Bank transfer. You can also opt for cash upon delivery.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-5 mb-5">
+                <div class="col-md-3">
+                    <h6 class="fw-bold mb-3 tracking-wide text-white">NEWSLETTER</h6>
+                    <p class="small text-white-50 mb-3">Sign up to get exclusive discounts</p>
+                    <div class="input-group p-1" style="border: 1px solid rgba(255,255,255,0.3);">
+                        <input type="email" class="form-control border-0 bg-transparent text-white shadow-none footer-input" placeholder="E-mail" style="color: white !important;">
+                        <button class="btn border-0 shadow-none text-white" type="button"><i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="fw-bold mb-3 tracking-wide text-white">IMPORTANT LINKS</h6>
+                    <ul class="list-unstyled small text-white-50 d-flex flex-column gap-2">
+                        <li><a href="#" class="text-decoration-none text-white-50 hover-text-white">Search</a></li>
+                        <li><a href="#" class="text-decoration-none text-white-50 hover-text-white">Terms & Conditions</a></li>
+                        <li><a href="#" class="text-decoration-none text-white-50 hover-text-white">Exchange & Refund Policy</a></li>
+                        <li><a href="#" class="text-decoration-none text-white-50 hover-text-white">Shipping Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="fw-bold mb-3 tracking-wide text-white">CONTACT US</h6>
+                    <p class="small text-white-50 mb-1">GET IN TOUCH AT: 0333-0404080</p>
+                    <p class="small text-white-50">ADDRESS: A-163, OPP MADINA MASJID GULSHAN-E-IQBAL 13/D, KARACHI</p>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="fw-bold mb-3 tracking-wide text-white">FOLLOW US</h6>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white hover-opacity"><i class="fab fa-instagram fs-4"></i></a>
+                        <a href="#" class="text-white hover-opacity"><i class="fab fa-facebook fs-4"></i></a>
+                        <a href="#" class="text-white hover-opacity"><i class="fab fa-whatsapp fs-4"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center small text-white-50 border-top border-secondary pt-4">
+                &copy; 2025, ShoesRepublic. Powered by HTML & Bootstrap.
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- CART OFFCANVAS -->
+    <div class="offcanvas offcanvas-end w-100" style="max-width: 400px;" tabindex="-1" id="cartDrawer" aria-labelledby="cartDrawerLabel">
+        <div class="offcanvas-header border-bottom p-4">
+            <h5 class="offcanvas-title fw-bold text-uppercase" id="cartDrawerLabel"><i class="fas fa-shopping-bag me-2"></i>Shopping Cart</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column p-0">
+            <div id="cartItemsContainer" class="flex-grow-1 p-4 overflow-auto">
+                <!-- Cart items JS -->
+            </div>
+            <div class="border-top p-4 bg-light shadow-sm" id="cartFooter" style="display:none;">
+                <div class="d-flex justify-content-between fw-bold fs-5 mb-2">
+                    <span>Total</span>
+                    <span id="cartTotal">Rs. 0</span>
+                </div>
+                <p class="small text-muted text-center mb-3">Shipping & taxes calculated at checkout</p>
+                <button class="btn btn-black w-100 py-3 fw-bold text-uppercase rounded-1" onclick="openCheckout()">Checkout</button>
+            </div>
+        </div>
+    </div>
+<!-- SEARCH MODAL -->
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-0 border-0 p-4">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold text-uppercase">Search Our Store</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group border-bottom border-dark">
+                        <input type="text" class="form-control border-0 bg-transparent ps-0 shadow-none fs-5" placeholder="Search products...">
+                        <button class="btn border-0 shadow-none" type="button"><i class="fas fa-search fs-5 cursor-pointer"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 shadow p-4">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold text-uppercase">Account Login</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body pt-4">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">EMAIL ADDRESS</label>
+                            <input type="email" class="form-control bg-light border-0 py-2">
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold">PASSWORD</label>
+                            <input type="password" class="form-control bg-light border-0 py-2">
+                        </div>
+                        <button type="submit" class="btn btn-black w-100 py-3 fw-bold text-uppercase rounded-1">Sign In</button>
+                        <div class="text-center mt-3">
+                            <a href="#" class="small text-muted text-decoration-underline">Forgot your password?</a>
+                        </div>
+                        <div class="text-center mt-4 pt-3 border-top">
+                            <p class="small text-muted mb-2">New customer?</p>
+                            <button type="button" class="btn btn-outline-black w-100 py-2 fw-bold text-uppercase rounded-1">Create Account</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- CHECKOUT MODAL -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 shadow-lg">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold">Secure Checkout</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 pt-2">
+                    <form id="checkoutForm" onsubmit="processPayment(event)">
+                        <div class="row g-3 mb-4">
+                            <div class="col-6">
+                                <label class="small fw-bold text-muted mb-1">FIRST NAME</label>
+                                <input type="text" class="form-control bg-light border-0" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="small fw-bold text-muted mb-1">LAST NAME</label>
+                                <input type="text" class="form-control bg-light border-0" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="small fw-bold text-muted mb-1">ADDRESS</label>
+                                <input type="text" class="form-control bg-light border-0" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="small fw-bold text-muted mb-1">CARD NUMBER</label>
+                                <div class="position-relative">
+                                    <input type="text" class="form-control bg-light border-0" placeholder="0000 0000 0000 0000" required>
+                                    <i class="fas fa-credit-card position-absolute top-50 end-0 translate-middle-y me-3 text-muted"></i>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <label class="small fw-bold text-muted mb-1">EXPIRY</label>
+                                <input type="text" class="form-control bg-light border-0" placeholder="MM/YY" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="small fw-bold text-muted mb-1">CVC</label>
+                                <input type="text" class="form-control bg-light border-0" placeholder="123" required>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center border-top pt-3 mt-4">
+                            <div>
+                                <small class="text-muted d-block text-uppercase small fw-bold">Total to pay</small>
+                                <span class="fw-bold fs-4" id="checkoutTotal">Rs. 0</span>
+                            </div>
+                            <button type="submit" class="btn btn-black px-5 py-3 fw-bold text-uppercase rounded-1">Pay Now</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS MODAL -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-5 rounded-4 border-0 shadow-lg">
+                <div class="mb-4 text-success animate__animated animate__bounceIn">
+                    <i class="fas fa-check-circle fa-5x"></i>
+                </div>
+                <h3 class="fw-bold mb-2">Payment Successful!</h3>
+                <p class="text-muted mb-4">Thank you for your order. A confirmation email has been sent to you.</p>
+                <button class="btn btn-black px-5 py-3 fw-bold text-uppercase rounded-1" data-bs-dismiss="modal">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="apps.js"></script>
+
+</body>
+</html>
